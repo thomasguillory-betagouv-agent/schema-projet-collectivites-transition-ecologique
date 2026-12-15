@@ -1,5 +1,13 @@
 # Changelog
 
+## Modifications depuis la diffusion au comité du 11/12/2026 (non publiées)
+
+Changements faits à la version 1.0.0 après son envoi au comité du schéma pour avis, le 11 décembre 2026. Ils seront repris dans la version publiée.
+
+### 15/12/2026
+
+- Ajout de `dispositifCode` au financement (champ facultatif, texte), à l'échange et à la diffusion : le code que la source donne à son dispositif (ligne de programme d'une agence de l'eau, code d'intervention de la PAC, code CCI d'un programme Kohesio, code d'un dispositif de l'ADEME). Raison : c'est une donnée de la source, non calculée, dont dépendent deux lectures du tableau de bord du SGPE : la ligne de programme d'une agence de l'eau sert à la rattacher à un levier, et le code d'intervention de la PAC sert à retenir l'intervention IV.3 du FEAGA.
+
 ## 1.0.0 (en consultation, non publiée)
 
 Version soumise aux partenaires ; les retours sont attendus avant le 18 décembre 2026. Elle remplace la version 0.1.0 publiée sur ce dépôt, et la version 0.2.0 proposée dans la PR #2, qui n'a pas été publiée. Ces changements sont cassants.

@@ -296,6 +296,13 @@
             "null"
           ]
         },
+        "dispositifCode": {
+          "description": "Code que la source donne à son dispositif (ligne de programme d'une agence de l'eau, code d'intervention de la PAC, code CCI d'un programme Kohesio, code d'un dispositif de l'ADEME). Donnée de la source, jamais calculée.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "formeAide": {
           "$ref": "#/$defs/formeAide"
         },

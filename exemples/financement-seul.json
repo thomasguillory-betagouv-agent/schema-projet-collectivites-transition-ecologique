@@ -4,6 +4,7 @@
   "projet": "exemple-projet-0042",
   "aideId": "exemple-aide-0002",
   "dispositif": "Dotation d'équipement, appel 2026",
+  "dispositifCode": "EXEMPLE-DOT-2026",
   "formeAide": "Dotation",
   "finalite": "Investissement",
   "statut": "En instruction",

@@ -72,6 +72,8 @@
       "aideId": "exemple-aide-0001",
       "financeur": "exemple-etat",
       "programme": "exemple-fonds-vert",
+      "dispositif": "Ligne exemple du Fonds vert",
+      "dispositifCode": "EXEMPLE-L01",
       "formeAide": "Subvention",
       "finalite": "Investissement",
       "statut": "Obtenu",
