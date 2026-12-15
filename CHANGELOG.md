@@ -4,6 +4,22 @@
 
 Changements faits à la version 1.0.0 après son envoi au comité du schéma pour avis, le 11 décembre 2026. Ils seront repris dans la version publiée.
 
+### 11/12/2026 (après l'envoi)
+
+Faites le jour de l'envoi, après le courriel de 16 h 52, qui ne renvoyait qu'au support de présentation.
+
+- Envoi de plusieurs objets : un tableau JSON dont chaque élément est un projet ou un financement seul, ou du JSON Lines, un objet par ligne (§3). Le support ne disait pas comment regrouper plusieurs objets.
+- Le financement a deux champs de rattachement au lieu d'un : `plan` (clé d'un plan) et `fiche` (clé d'une fiche action), car un plan et une fiche d'une même source peuvent avoir le même identifiant (§4.2). Un financement est toujours rattaché à un projet, à un plan ou une fiche, ou à son bénéficiaire (`beneficiaireSiren` ou `beneficiaireSiret`) (§3.2).
+- Un lien entre un projet et un plan ou une fiche, envoyé par une source, a le `statutLien` `Confirmé` d'emblée ; `Proposé` et `Infirmé` ne concernent que les liens que l'API propose (§4.2).
+- Label `Budget vert` : l'axe (atténuation, adaptation, eau, économie circulaire, pollutions, biodiversité) est porté par `code`, dans la nouvelle liste `axe-budget-vert.csv`, et `valeur` (`Favorable`, `Neutre`, `Défavorable`, `Non coté`) est vide pour les autres nomenclatures (§4.5).
+- Module Instruction : `tauxAide` est un pourcentage de 0 à 100, borné dans le schéma (§4.6).
+- Les listes de valeurs du schéma (statut, forme de l'aide, finalité, phase, nature du projet et les autres listes de la spécification) sont des vocabulaires fermés : elles ne changent qu'avec une nouvelle version du schéma, à la différence des référentiels (§3.4).
+- Diffusion : chaque provenance d'un projet servi porte un `apport` (`Projet`, `Fiche action`, `Plan`, `Financement` ou `Marché`), qui dit ce que la source a apporté (§5.1).
+- Diffusion : tout financement sans projet connu donne un projet déduit qui le contient, reconnaissable au fait que toutes ses provenances ont l'`apport` `Financement` (§5.1, §6). Les financements rattachés à un plan ou en attente de rattachement ne sont plus servis par une ressource à part : chaque financement est servi dans un projet (§5.1).
+- Diffusion : nouveau champ `porteurProtection`, `Personne physique` ou `Nature inconnue` quand la ligne est servie réduite, vide sinon (absent ou null, comme tout champ vide) (§5.1, §5.4).
+- Protection des personnes : elle s'applique aussi au bénéficiaire d'une aide et au membre d'un consortium, personne physique ou de nature inconnue ; ni leur SIRET ni leur SIREN ne sont servis (§5.4).
+- Module Consortium : l'usage n'est plus présenté comme nommé (SGPE) mais « à confirmer », et une question est ajoutée au SGPE dans les points ouverts (§1.2, §9, point 11).
+
 ### 15/12/2026
 
 - Ajout de `dispositifCode` au financement (champ facultatif, texte), à l'échange et à la diffusion : le code que la source donne à son dispositif (ligne de programme d'une agence de l'eau, code d'intervention de la PAC, code CCI d'un programme Kohesio, code d'un dispositif de l'ADEME). Raison : c'est une donnée de la source, non calculée, dont dépendent deux lectures du tableau de bord du SGPE : la ligne de programme d'une agence de l'eau sert à la rattacher à un levier, et le code d'intervention de la PAC sert à retenir l'intervention IV.3 du FEAGA.
